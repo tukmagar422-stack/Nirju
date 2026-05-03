@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>💌 For You</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: monospace;
+  overflow: hidden;
+}
+
+/* Button style */
+button {
+  padding: 12px 20px;
+  font-size: 18px;
+  background: pink;
+  border: none;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+/* Letter box */
+#letter {
+  display: none;
+  color: pink;
+  text-align: center;
+  font-size: 22px;
+  max-width: 80%;
+}
+
+/* typing effect */
+#text {
+  border-right: 2px solid pink;
+  white-space: nowrap;
+  overflow: hidden;
+  width: 0;
+  animation: typing 5s steps(40, end) forwards, blink 0.8s infinite;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+/* floating hearts */
+.heart {
+  position: absolute;
+  color: red;
+  font-size: 20px;
+  animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(100vh); opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPEN BUTTON -->
+<button onclick="openLetter()">💌 Open Letter</button>
+
+<!-- LETTER -->
+<div id="letter">
+  <div id="text">
+    Hey Nirju ji 💕<br><br>
+    I don’t know how to say this properly…<br>
+    but I really love you ❤️<br><br>
+    You are very special to me 😊
+  </div>
+</div>
+
+<script>
+function openLetter() {
+  document.querySelector("button").style.display = "none";
+  document.getElementById("letter").style.display = "block";
+}
+
+/* floating hearts */
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}, 300);
+</script>
+
+</body>
+</html>
